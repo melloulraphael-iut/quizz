@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Quiz · Quel type d'anniversaire êtes-vous ? — Romanella Events</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&display=swap');
+
+:root {
+  --or: #C9A96E;
+  --or-clair: rgba(201,169,110,0.15);
+  --or-bord: rgba(201,169,110,0.35);
+  --brun: #1A1208;
+  --creme: #F7F0E0;
+  --sable: #EDE3CF;
+  --moyen: #5C4A2A;
+  --texte: rgba(247,240,224,0.85);
+  --texte-doux: rgba(247,240,224,0.5);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--brun);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--creme);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Grain overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+.wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 0 24px 80px;
+}
+
+/* ── HEADER ── */
+.header {
+  text-align: center;
+  padding: 48px 0 40px;
+  border-bottom: 1px solid var(--or-bord);
+  margin-bottom: 40px;
+  animation: fadeUp 0.8s ease both;
+}
+
+.header-badge {
+  display: inline-block;
+  border: 1px solid var(--or-bord);
+  padding: 5px 20px;
+  font-size: 9px;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 22px;
+}
+
+.header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(32px, 7vw, 52px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--creme);
+  margin-bottom: 14px;
+}
+
+.header h1 em {
+  font-style: italic;
+  color: var(--or);
+}
+
+.header p {
+  font-size: 14px;
+  font-style: italic;
+  color: var(--texte-doux);
+  line-height: 1.7;
+  max-width: 420px;
+  margin: 0 auto 20px;
+}
+
+.header-ornement {
+  font-size: 22px;
+  color: var(--or);
+  opacity: 0.3;
+}
+
+/* ── PROGRESS ── */
+.progress-wrap {
+  margin-bottom: 36px;
+  animation: fadeUp 0.8s 0.1s ease both;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--texte-doux);
+  margin-bottom: 8px;
+}
+
+.progress-bar {
+  height: 1px;
+  background: var(--or-bord);
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: var(--or);
+  transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  width: 0%;
+}
+
+/* ── QUESTION CARD ── */
+.question-card {
+  display: none;
+  animation: fadeUp 0.5s ease both;
+}
+
+.question-card.active { display: block; }
+
+.q-numero {
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: rgba(201,169,110,0.5);
+  margin-bottom: 10px;
+}
+
+.q-texte {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(18px, 4vw, 24px);
+  font-weight: 700;
+  color: var(--creme);
+  line-height: 1.35;
+  margin-bottom: 28px;
+}
+
+.options { display: flex; flex-direction: column; gap: 10px; }
+
+.option {
+  display: block;
+  padding: 16px 20px;
+  background: var(--or-clair);
+  border: 1px solid var(--or-bord);
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, transform 0.15s;
+  text-align: left;
+  width: 100%;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.option:hover {
+  background: rgba(201,169,110,0.22);
+  border-color: rgba(201,169,110,0.6);
+  transform: translateX(4px);
+}
+
+.option.selected {
+  background: rgba(201,169,110,0.25);
+  border-color: var(--or);
+}
+
+.option-lettre {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(201,169,110,0.55);
+  margin-bottom: 4px;
+}
+
+.option-texte {
+  font-size: 14px;
+  color: var(--texte);
+  line-height: 1.5;
+}
+
+/* ── NAV ── */
+.nav {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 28px;
+  gap: 12px;
+}
+
+.btn-suivant {
+  background: var(--or);
+  color: var(--brun);
+  border: none;
+  padding: 13px 28px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+.btn-suivant.actif {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.btn-suivant.actif:hover {
+  transform: translateY(-1px);
+}
+
+/* ── RÉSULTAT ── */
+#resultat {
+  display: none;
+  animation: fadeUp 0.7s ease both;
+}
+
+.resultat-badge {
+  font-size: 9px;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.resultat-titre {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 7vw, 48px);
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--creme);
+  text-align: center;
+  margin-bottom: 6px;
+}
+
+.resultat-divider {
+  border: none;
+  border-top: 1px solid var(--or-bord);
+  margin: 28px 0;
+}
+
+.resultat-portrait {
+  font-size: 15px;
+  line-height: 1.95;
+  color: var(--texte);
+  text-align: justify;
+  margin-bottom: 16px;
+}
+
+.resultat-portrait + .resultat-portrait { margin-top: 0; }
+
+.citation-bloc {
+  border-left: 3px solid var(--or);
+  padding: 16px 22px;
+  margin: 28px 0;
+  background: var(--or-clair);
+}
+
+.citation-bloc p {
+  font-size: 16px;
+  font-style: italic;
+  color: var(--creme);
+  line-height: 1.7;
+}
+
+.compo-titre {
+  font-size: 9px;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--or-bord);
+}
+
+.chaises-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 36px;
+}
+
+.chaise-item {
+  border: 1px solid var(--or-bord);
+  padding: 18px 12px;
+  text-align: center;
+  background: var(--or-clair);
+}
+
+.chaise-emoji { font-size: 28px; margin-bottom: 8px; opacity: 0.7; }
+
+.chaise-nom {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--creme);
+  margin-bottom: 5px;
+}
+
+.chaise-desc {
+  font-size: 10px;
+  font-style: italic;
+  color: var(--texte-doux);
+  line-height: 1.4;
+}
+
+.chaise-role {
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--or);
+  margin-top: 7px;
+}
+
+.cta-bloc {
+  background: var(--or);
+  padding: 36px 28px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.cta-bloc p {
+  font-size: 14px;
+  font-style: italic;
+  color: rgba(26,18,8,0.7);
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.cta-btn {
+  display: inline-block;
+  background: var(--brun);
+  color: var(--or);
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 13px 28px;
+}
+
+.contacts-ligne {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(26,18,8,0.15);
+  flex-wrap: wrap;
+}
+
+.contact-item { text-align: center; }
+
+.contact-label {
+  font-size: 8px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(26,18,8,0.55);
+  display: block;
+  margin-bottom: 3px;
+}
+
+.contact-val {
+  font-size: 12px;
+  color: rgba(26,18,8,0.75);
+  text-decoration: none;
+}
+
+.btn-recommencer {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid var(--or-bord);
+  color: var(--texte-doux);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.btn-recommencer:hover {
+  border-color: var(--or);
+  color: var(--or);
+}
+
+/* ── FOOTER ── */
+.footer {
+  text-align: center;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--or-bord);
+  font-size: 10px;
+  font-style: italic;
+  color: var(--texte-doux);
+}
+
+.footer a { color: var(--or); text-decoration: none; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 480px) {
+  .chaises-grid { grid-template-columns: 1fr; }
+  .contacts-ligne { gap: 16px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-badge">✦ &nbsp; Le Quiz de La Gazette &nbsp; ✦</div>
+    <h1>Quel Type<br/>d'Anniversaire<br/><em>Êtes-Vous Vraiment ?</em></h1>
+    <p>Répondez aux 3 questions — votre profil et la composition de chaises qui vous correspond vous attendent à la fin.</p>
+    <div class="header-ornement">❧</div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span id="progress-texte">Question 1 sur 3</span>
+      <span id="progress-pct">0 %</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <!-- QUIZ -->
+  <div id="quiz">
+
+    <!-- Q1 -->
+    <div class="question-card active" id="q1">
+      <p class="q-numero">Question I</p>
+      <p class="q-texte">Si vous avez un seul souhait pour votre anniversaire, c'est…</p>
+      <div class="options">
+        <button class="option" data-q="1" data-val="A">
+          <span class="option-lettre">A ·</span>
+          <span class="option-texte">Que tout le monde se souvienne de cette soirée dans dix ans</span>
+        </button>
+        <button class="option" data-q="1" data-val="B">
+          <span class="option-lettre">B ·</span>
+          <span class="option-texte">Passer du temps de qualité avec les personnes qui comptent vraiment</span>
+        </button>
+        <button class="option" data-q="1" data-val="C">
+          <span class="option-lettre">C ·</span>
+          <span class="option-texte">Être entourée, fêtée, choyée — le reste, on verra bien</span>
+        </button>
+        <button class="option" data-q="1" data-val="D">
+          <span class="option-lettre">D ·</span>
+          <span class="option-texte">Que personne ne le remarque — un dîner discret suffira largement</span>
+        </button>
+      </div>
+      <div class="nav"><button class="btn-suivant" id="btn1" onclick="suivant(1)">Suivant →</button></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="question-card" id="q2">
+      <p class="q-numero">Question II</p>
+      <p class="q-texte">La palette de couleurs idéale pour votre table de fête ?</p>
+      <div class="options">
+        <button class="option" data-q="2" data-val="A">
+          <span class="option-lettre">A ·</span>
+          <span class="option-texte">Blanc cassé, lin naturel, lumière de bougie — l'éternel qui ne vieillit pas</span>
+        </button>
+        <button class="option" data-q="2" data-val="B">
+          <span class="option-lettre">B ·</span>
+          <span class="option-texte">Terracotta, vert sauge, feuillage — une âme provençale assumée</span>
+        </button>
+        <button class="option" data-q="2" data-val="C">
+          <span class="option-lettre">C ·</span>
+          <span class="option-texte">Or, noir profond, velours — du théâtre et de l'audace</span>
+        </button>
+        <button class="option" data-q="2" data-val="D">
+          <span class="option-lettre">D ·</span>
+          <span class="option-texte">N'importe quelle couleur — l'important, c'est ce qu'on mettra dans les assiettes</span>
+        </button>
+      </div>
+      <div class="nav"><button class="btn-suivant" id="btn2" onclick="suivant(2)">Suivant →</button></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="question-card" id="q3">
+      <p class="q-numero">Question III</p>
+      <p class="q-texte">Votre liste d'invités idéale pour un anniversaire rond ?</p>
+      <div class="options">
+        <button class="option" data-q="3" data-val="A">
+          <span class="option-lettre">A ·</span>
+          <span class="option-texte">Moins de 15 personnes — une table unique, une vraie conversation</span>
+        </button>
+        <button class="option" data-q="3" data-val="B">
+          <span class="option-lettre">B ·</span>
+          <span class="option-texte">Entre 30 et 60 — assez pour l'animation, assez pour qu'on se retrouve</span>
+        </button>
+        <button class="option" data-q="3" data-val="C">
+          <span class="option-lettre">C ·</span>
+          <span class="option-texte">Plus de 80 — une grande tablée, de la musique, de la vie partout</span>
+        </button>
+        <button class="option" data-q="3" data-val="D">
+          <span class="option-lettre">D ·</span>
+          <span class="option-texte">Juste moi, quelques amis proches et une bouteille décente</span>
+        </button>
+      </div>
+      <div class="nav"><button class="btn-suivant" id="btn3" onclick="afficherResultat()">Découvrir mon profil →</button></div>
+    </div>
+
+  </div>
+
+  <!-- RÉSULTAT -->
+  <div id="resultat"></div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <a href="https://www.instagram.com/romanella_location_chaises">@romanella_location_chaises</a>
+    &nbsp;·&nbsp;
+    <a href="https://www.pinterest.fr/frederiquebergn/romanella/">Pinterest Romanella</a>
+    &nbsp;·&nbsp; © 2026 Romanella Events
+  </div>
+
+</div>
+
+<script>
+const reponses = {};
+
+const profils = {
+  A: {
+    label: 'Profil A · Majorité de A',
+    titre: "L'Architecte\ndu Souvenir",
+    sous: "Vous pensez chaque détail comme un photographe pense son cadre. L'esthétique n'est pas une coquetterie — c'est votre manière d'aimer.",
+    p1: "Vous êtes celle qui arrive la première sur le lieu de la fête — non pas pour aider à porter les boîtes, mais pour visualiser. Vous tournez autour de la salle, vous imaginez les axes de vue, vous déplacez mentalement les tables. Une bougie mal placée vous trouble. Un fond de chaise qui dépasse du cadre, vous le remarquez.",
+    p2: "Votre anniversaire ne sera pas « bien décoré ». Il sera cohérent. Et cette cohérence, c'est ce qui fait que dix ans après, vos invités se souviendront exactement de ce qu'ils ont ressenti en entrant dans la salle.",
+    citation: "« L'esthétique d'une fête, c'est la première phrase d'une conversation que vous aurez avec chaque invité — avant même de leur parler. »",
+    chaises: [
+      { emoji: '🪑', nom: 'Fauteuil Victoire', desc: 'Médaillon sculpté, assise capitonnée velours', role: 'Tête de table' },
+      { emoji: '🪑', nom: 'Ella', desc: 'Bois naturel, dossier ajouré, ligne pure', role: "Rang d'honneur" },
+      { emoji: '🪑', nom: 'Cézanne', desc: 'Bistrot épuré, patine ancienne discrète', role: 'Pour rythmer' }
+    ]
+  },
+  B: {
+    label: 'Profil B · Majorité de B',
+    titre: "L'Âme\nProvençale",
+    sous: "Vous voulez que votre fête sente le thym et la lavande. La chaleur humaine avant la mise en scène — et pourtant, le décor doit resonner juste.",
+    p1: "Vous n'aimez pas les fêtes qui sentent l'effort. Vous voulez que vos invités entrent et ressentent immédiatement quelque chose de doux, de familier, de vrai. Pas de grandiose, pas de clinquant — juste ce sentiment qu'on est arrivé quelque part où il fait bon être.",
+    p2: "La Provence n'est pas pour vous un décor de carte postale. C'est une manière d'être. Le mix & match assumé, les matières naturelles, la lumière qui joue entre les chaises dépareillées — c'est votre signature, et elle raconte quelque chose d'authentique sur vous.",
+    citation: "« La plus belle table provençale, c'est celle où les chaises ne se ressemblent pas — et où pourtant tout s'harmonise comme par évidence. »",
+    chaises: [
+      { emoji: '🪑', nom: 'Lucie', desc: 'Osier naturel tressé, légèreté végétale', role: 'Pièce maîtresse' },
+      { emoji: '🪑', nom: 'Tolix Vintage', desc: 'Métal patiné, âme d\'atelier, caractère brut', role: 'Contraste assumé' },
+      { emoji: '🪑', nom: 'Mix & Match', desc: 'Sélection dépareillée cohérente, bois & rotin', role: "L'âme du mélange" }
+    ]
+  },
+  C: {
+    label: 'Profil C · Majorité de C',
+    titre: "La Grande\nCélébratrice",
+    sous: "Vous êtes la fête. Vous voulez du mouvement, de l'abondance, que chaque table soit une scène.",
+    p1: "Pour vous, un anniversaire n'est pas un événement — c'est une production. Vous pensez en termes d'effet global, d'impression à l'entrée, de moment où les invités retiennent leur souffle. Les détails comptent, oui, mais c'est la puissance d'ensemble qui vous anime.",
+    p2: "Vous assumez l'audace. L'or sur fond sombre, les dorures qui captent la lumière des bougies, le Fauteuil Victoire multiplié sur chaque rang — c'est votre langage. Une fête qui ressemble à tout le monde n'est pas une fête qui vous ressemble.",
+    citation: "« Une grande célébration, ça s'annonce. Pas avec des mots — avec une salle qui dit, avant même qu'on ait levé son verre, que ce soir compte. »",
+    chaises: [
+      { emoji: '🪑', nom: 'Vendôme', desc: 'Laquée noire, pieds dorés, allure théâtrale', role: 'La scène' },
+      { emoji: '✨', nom: 'Dorures', desc: 'Accents or sur chaque pièce, cohérence luxueuse', role: 'Le fil d\'or' },
+      { emoji: '🪑', nom: 'Fauteuil Victoire', desc: 'Médaillon sculpté, multiplié sur chaque rang', role: "L'audace répétée" }
+    ]
+  },
+  D: {
+    label: 'Profil D · Majorité de D',
+    titre: "L'Épicurienne\nDiscrète",
+    sous: "Vous fuyez l'ostentation mais vous avez le goût des belles choses — un paradoxe que vous assumez parfaitement.",
+    p1: "Vous n'avez pas besoin de l'approbation des autres pour savoir ce qui est beau. Votre fête ne sera pas grande — elle sera juste. Une table unique, des personnes choisies, une lumière exacte. Le contraire du spectacle, et pourtant quelque chose d'inoubliable.",
+    p2: "Votre composition épurée parle de retenue et de raffinement. Les couleurs neutres ne sont pas un manque d'ambition — elles sont la preuve que vous savez ce que vous voulez, et que vous n'avez pas besoin de le crier.",
+    citation: "« Le luxe véritable, c'est de n'avoir besoin de rien d'inutile — et de pouvoir se permettre ce qui compte vraiment. »",
+    chaises: [
+      { emoji: '🪑', nom: 'Cézanne', desc: 'Épurée, ligne bistrot sobre, intemporelle', role: 'La pureté' },
+      { emoji: '🎨', nom: 'Couleurs neutres', desc: 'Lin, ivoire, pierre — une palette de l\'essentiel', role: 'La cohérence' },
+      { emoji: '✦', nom: 'Table unique', desc: 'Une seule table, parfaite — rien de trop', role: 'Le geste juste' }
+    ]
+  }
+};
+
+// Gestion des clics sur options
+document.querySelectorAll('.option').forEach(btn => {
+  btn.addEventListener('click', function() {
+    const q = this.dataset.q;
+    const val = this.dataset.val;
+    // Désélectionner les autres options de la même question
+    document.querySelectorAll(`.option[data-q="${q}"]`).forEach(o => o.classList.remove('selected'));
+    this.classList.add('selected');
+    reponses[q] = val;
+    // Activer bouton suivant
+    const btnSuivant = document.getElementById('btn' + q);
+    if (btnSuivant) btnSuivant.classList.add('actif');
+  });
+});
+
+function updateProgress(q) {
+  const pct = Math.round((q / 3) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + ' %';
+  if (q <= 3) {
+    document.getElementById('progress-texte').textContent = 'Question ' + (q + 1) + ' sur 3';
+  }
+}
+
+function suivant(numQ) {
+  if (!reponses[numQ]) return;
+  document.getElementById('q' + numQ).classList.remove('active');
+  const suivantQ = document.getElementById('q' + (numQ + 1));
+  if (suivantQ) {
+    suivantQ.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  updateProgress(numQ);
+}
+
+function afficherResultat() {
+  if (!reponses[3]) return;
+
+  // Calcul du profil dominant
+  const scores = { A: 0, B: 0, C: 0, D: 0 };
+  Object.values(reponses).forEach(v => scores[v]++);
+  const gagnant = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+  const profil = profils[gagnant];
+
+  // Cacher quiz
+  document.getElementById('quiz').style.display = 'none';
+
+  // Progress à 100%
+  document.getElementById('progress-fill').style.width = '100%';
+  document.getElementById('progress-pct').textContent = '100 %';
+  document.getElementById('progress-texte').textContent = 'Résultat';
+
+  // Construire HTML résultat
+  const titreLignes = profil.titre.split('\n').map(l => `<span>${l}</span>`).join('<br/>');
+  const chaisesHTML = profil.chaises.map(c => `
+    <div class="chaise-item">
+      <div class="chaise-emoji">${c.emoji}</div>
+      <div class="chaise-nom">${c.nom}</div>
+      <div class="chaise-desc">${c.desc}</div>
+      <div class="chaise-role">${c.role}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('resultat').innerHTML = `
+    <p class="resultat-badge">✦ &nbsp; ${profil.label} &nbsp; ✦</p>
+    <h2 class="resultat-titre">${titreLignes}</h2>
+    <p style="text-align:center; font-size:14px; font-style:italic; color:var(--texte-doux); margin-top:10px; line-height:1.6;">${profil.sous}</p>
+    <hr class="resultat-divider"/>
+    <p class="resultat-portrait">${profil.p1}</p>
+    <p class="resultat-portrait" style="margin-top:14px;">${profil.p2}</p>
+    <div class="citation-bloc"><p>${profil.citation}</p></div>
+    <p class="compo-titre">— &nbsp; Votre composition de chaises</p>
+    <div class="chaises-grid">${chaisesHTML}</div>
+    <div class="cta-bloc">
+      <p>Cette composition vous correspond ? Contactez-nous pour vérifier les disponibilités à votre date et recevoir un devis personnalisé.</p>
+      <a class="cta-btn" href="mailto:frederique@romanellaevents.fr">Demander cette composition →</a>
+      <div class="contacts-ligne">
+        <div class="contact-item">
+          <span class="contact-label">Margaux</span>
+          <a href="tel:0652178667" class="contact-val">06 52 17 86 67</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Frédérique</span>
+          <a href="tel:0613541037" class="contact-val">06 13 54 10 37</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">Email</span>
+          <a href="mailto:frederique@romanellaevents.fr" class="contact-val">frederique@romanellaevents.fr</a>
+        </div>
+      </div>
+    </div>
+    <button class="btn-recommencer" onclick="recommencer()">↩ Recommencer le quiz</button>
+  `;
+
+  document.getElementById('resultat').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function recommencer() {
+  Object.keys(reponses).forEach(k => delete reponses[k]);
+  document.querySelectorAll('.option').forEach(o => o.classList.remove('selected'));
+  document.querySelectorAll('.btn-suivant').forEach(b => b.classList.remove('actif'));
+  document.getElementById('resultat').style.display = 'none';
+  document.getElementById('resultat').innerHTML = '';
+  document.getElementById('quiz').style.display = 'block';
+  document.querySelectorAll('.question-card').forEach(c => c.classList.remove('active'));
+  document.getElementById('q1').classList.add('active');
+  document.getElementById('progress-fill').style.width = '0%';
+  document.getElementById('progress-pct').textContent = '0 %';
+  document.getElementById('progress-texte').textContent = 'Question 1 sur 3';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+</body>
+</html>
